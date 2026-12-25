@@ -5,7 +5,7 @@ der Reihe nach benutzt, der erste Quader liegt im ersten Behälter (Symmetrie). 
 
 Mit Bedingung: Quader i liegt ÜBER Quader j (gleicher Behälter), wenn z_i >= z_j + h_j und sich die Grundflächen überlappen (also nicht in x oder y getrennt). „i über j“ ist verboten, wenn
 Stopp(i) > Stopp(j) oder j nicht stapelbar ist. Das ist linear ausdrückbar: ein reifizierter Hilfsbool a = [z_i >= z_j + h_j], und „a und gleicher Behälter“ erzwingt eine der vier Trennungen in x oder y.
-Die Stützbedingung lässt sich nicht linear ausdrücken und fehlt."""
+Die Stützbedingung ist in diesem Modell nicht abgebildet."""
 
 
 def optimum_cpsat(kisten, stopp, stapelbar, cap: int, obergrenze: int, bedingung: bool = True, zeitlimit: float = 30.0, arbeiter: int = 2):

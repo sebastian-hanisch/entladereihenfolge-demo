@@ -214,7 +214,7 @@ st.markdown(
 |---|---|
 | **Nur die Blockierung von oben** | Ein Quader kann auch seitlich eingeschlossen sein (hinten oder neben der Tür). Das wird nicht geprüft; die Packung kann also beim Entladen mehr umgestaut werden müssen, als die Demo zählt. |
 | **Stopps und Stapelbarkeit sind zufällig** | Echte Ladungen haben Stopps, die mit Größe und Gewicht zusammenhängen. Praxisdaten sind nicht gemessen. |
-| **Kein Optimum mit Stützbedingung** | Die Stützfläche lässt sich in CP-SAT nicht linear ausdrücken; das Orakel gilt ohne sie und nur bei 12 Quadern. |
+| **Kein Optimum mit Stützbedingung** | Die Stützbedingung ist im CP-SAT-Modell nicht abgebildet; das Orakel gilt ohne sie und nur bei 12 Quadern. |
 | **Kein Gewicht, keine Stapellast** | Ein stapelbarer Quader trägt hier beliebig viel. Tragfähigkeit und Gewichtsgrenzen kommen nicht vor. |
 | **Keine Drehung** | Dürfen die Quader gedreht werden, ändert sich die Aufgabe; die Demo misst es nicht. |
 | **Das Umstauen beim Entladen wird nicht berechnet** | Wer die Bedingungen ignoriert, muss umstauen. Was das kostet, misst die Umstauen-Linie, nicht diese Demo. |
@@ -252,7 +252,7 @@ with st.expander("📐 Mathematische Formulierung"):
 
 **Schranken.** $L_{\mathrm{Vol}} = \left\lceil \tfrac{1}{C^3} \sum_i w_i d_i h_i \right\rceil \le \mathrm{OPT}$; $L_{\mathrm{gr}} = |\{ i : w_i, d_i, h_i > C/2 \}| \le \mathrm{OPT}$; $L = \max(L_{\mathrm{Vol}}, L_{\mathrm{gr}})$. Sie gelten ohne die Bedingungen; mit Bedingungen ist das Optimum nicht kleiner.
 
-**Exaktes Optimum** (nur Generator und Tests, nicht diese App). CP-SAT wie in Stück 9; „$j \succ i$“ ist linear ausdrückbar: ein Hilfsbool $a_{ji} \Leftrightarrow z_j \ge z_i + h_i$, und $a_{ji}$ im selben Behälter erzwingt eine der vier Trennungen in $x$ oder $y$ (sonst würden sich die Grundflächen überlappen). Verboten ist $j \succ i$ für jedes Paar mit $t_j > t_i$ oder $\sigma_i = 0$. Die Stützbedingung lässt sich nicht linear ausdrücken und fehlt dort.
+**Exaktes Optimum** (nur Generator und Tests, nicht diese App). CP-SAT wie in Stück 9; „$j \succ i$“ ist linear ausdrückbar: ein Hilfsbool $a_{ji} \Leftrightarrow z_j \ge z_i + h_i$, und $a_{ji}$ im selben Behälter erzwingt eine der vier Trennungen in $x$ oder $y$ (sonst würden sich die Grundflächen überlappen). Verboten ist $j \succ i$ für jedes Paar mit $t_j > t_i$ oder $\sigma_i = 0$. Die Stützbedingung ist in diesem Modell nicht abgebildet.
 
 **Literatur.** Keine Zahl und keine Aussage der Literatur ist in diese Demo übernommen; alle Zahlen sind selbst gemessen.
         """
